@@ -7,8 +7,12 @@ on the [releases page](https://github.com/eudj1n/snowsky-disc-server/releases).
 Entries stay short; why is in the developer documents (`docs/`), how in the
 commits.
 
-## [Unreleased]
+## [2.57.11] — 2026-12-10
 
+- Card only: the server offers Disc Player 1.2.0 by default (ListenBrainz's
+  similar artists, albums and genres, My wave as an automatic playlist, and
+  the page reading the store as its changes since it last looked), so the
+  boot layer's installer puts it on the card beside the server.
 - The store lists a collection's records updated after a moment
   (`records?since=<seconds>`), so the page reads only what changed since
   it last looked.
