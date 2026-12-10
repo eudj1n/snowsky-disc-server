@@ -18,7 +18,7 @@
       "verified": {
         "date": "2026-12-10",
         "server": "2.57.11",
-        "acceptance": "snowsky-disc-player's acceptance suite against the server's guest, 41 cases (2026-12-10), with the 1.2.0 zip packed locally from the same tree (7dfe60a9…): the published zip holds the same files, its gzip twins compressed differently and decompressing to the same bytes; the server's 2.57.11 release variant from ac5dff1"
+        "acceptance": "snowsky-disc-player's acceptance suite against the server's guest, 41 cases (2026-12-10, server 2.57.11's release variant); same files as the published zip, gzip twins aside"
       }
     }
   ]
