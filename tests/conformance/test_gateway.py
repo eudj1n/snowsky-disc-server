@@ -207,11 +207,18 @@ class GatewayTests(unittest.TestCase):
             args += ['--commands-profile-sha256', fingerprint]
         args += list(extra)
         self.proc = subprocess.Popen(args, stdout=self.log, stderr=self.log)
-        for _ in range(100):
+        # Up to 10 s, a pause after every try: 2 s with no pause after a non-200 answer was too short
+        # for a loaded runner (Firmware-free checks, 2026-12-10).
+        end = time.monotonic() + 10
+        while time.monotonic() < end:
+            if self.proc.poll() is not None:
+                break
             try:
                 if self.health()[0] == 200: return
-            except OSError: time.sleep(.02)
-        raise RuntimeError('gateway did not start')
+            except OSError:
+                pass
+            time.sleep(.05)
+        raise RuntimeError(f'gateway did not start (exit {self.proc.poll()})')
 
     def health(self):
         import http.client
