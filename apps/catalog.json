@@ -5,20 +5,20 @@
   "entries": [
     {
       "name": "Disc Player",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "api": 1,
       "source": {
-        "url": "https://github.com/eudj1n/snowsky-disc-player/releases/download/v1.1.0/disc-player-1.1.0.zip",
-        "sha256": "85cad2e2faf609cbf00e6f4a1d6983305e5fa42455085a609fcaa44ca16e7b19",
-        "size": 623253
+        "url": "https://github.com/eudj1n/snowsky-disc-player/releases/download/v1.2.0/disc-player-1.2.0.zip",
+        "sha256": "af6570578f58029f5bdfd08e8014863c2d04ccbc1e58296c4be812688a2299be",
+        "size": 658290
       },
       "license": "MIT",
       "default": true,
-      "notes": "snowsky-disc-player's release v1.1.0 (2026-10-21: AutoEq's headphone corrections, lrc.red's word timings, the identify window), as its release workflow packed and published it; served at /",
+      "notes": "snowsky-disc-player's release v1.2.0 (2026-12-10: ListenBrainz's similar artists, albums and genres, My wave as an automatic playlist, the store read as its changes since a snapshot), as its release workflow packed and published it; served at /",
       "verified": {
-        "date": "2026-10-21",
-        "server": "2.57.9",
-        "acceptance": "snowsky-disc-player's acceptance suite against the server's guest with this zip, 41 cases (2026-10-21, the server's 2.57.9 record); on the owner's player beside server 2.57.9 the same day"
+        "date": "2026-12-10",
+        "server": "2.57.11",
+        "acceptance": "snowsky-disc-player's acceptance suite against the server's guest, 41 cases (2026-12-10), with the 1.2.0 zip packed locally from the same tree (7dfe60a9…): the published zip holds the same files, its gzip twins compressed differently and decompressing to the same bytes; the server's 2.57.11 release variant from ac5dff1"
       }
     }
   ]
