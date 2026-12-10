@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "version": "2.57.11",
+  "firmware": "2.57",
+  "tag": "v2.57.11",
+  "buildId": "bcd446d76fc3",
+  "files": {
+    "disc-server-2.57.11.zip": {
+      "bytes": 840863,
+      "sha256": "e2605714eb088156ab659e877e62d704d0621474e54def1b8f1aebb48f7e94e1"
+    }
+  },
+  "accepted": "the build of e8e275d (gateway build bcd446d76fc3: the store's records?since, My wave admitted, the apps' own origins.json, up to 32 origins); its apps catalog offers Disc Player 1.2.0 (published zip af657057, 658290 bytes). On the server's guest (snowsky-disc-boot image of build 8c35838e611d, emulator f1d5e33, 2026-12-10): integration.py --gateway and --store --lists passed with the gateway of this build; Disc Player 1.2.0's acceptance suite, 41 of 41, against this package's release variant (the zip it ran was packed locally from the same tree: the same files, the gzip twins compressed differently). snowsky-disc-boot's installer archive 2.57.14 with this package: install.py --guest installed it by Play and it was confirmed. On the owner's player (HYF2GQ4U NAND), 2026-12-10: written with boot release 2.57.14 (image 61df8014), this package installed from the card with the menu 2.57.14, disc-health, disc-network, diskOS 1.2.1 and Disco! 2.6.1, Disc Player 1.2.0 in Apps/; confirmed as the controller, /api/about named disc-server 2.57.11 and the page Disc Player 1.2.0",
+  "urls": {
+    "disc-server-2.57.11.zip": "https://github.com/eudj1n/snowsky-disc-server/releases/download/v2.57.11/disc-server-2.57.11.zip"
+  }
+}
