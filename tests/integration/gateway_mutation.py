@@ -67,13 +67,16 @@ def main():
     status, body, _ = call('GET', '/api/health'); health = json.loads(body)
     assert status == 200 and health['api'] == 1 and health['readOnly'] is False, health
     step('health', api=health['api'], readOnly=health['readOnly'])
-    # The page's policy names the reviewed external origins of the published release, nothing else.
+    # The page's policy names the external origins of the app served at /, from its own
+    # origins.json (combined-009, aef70ac), nothing else; without the file it stays same-origin.
     sys.path.insert(0, '/platform')
     from scripts import origins_catalog
+    own = CARD/'Apps'/'Disc Player'/'origins.json'
+    origins = origins_catalog.load_origins(own) if own.is_file() else {'origins': {}}
     status, _, headers = call('GET', '/')
-    expected = origins_catalog.policy(origins_catalog.load_origins())
+    expected = origins_catalog.policy(origins)
     assert status == 200 and headers['content-security-policy'] == expected, headers.get('content-security-policy')
-    step('page_policy', origins=len(origins_catalog.load_origins()['origins']))
+    step('page_policy', origins=len(origins['origins']), own_file=own.is_file())
 
     status, body, _ = call('GET', '/api/data/system_settings'); assert status == 200, (status, body[:120])
     settings = json.loads(body); row = dict(zip(settings['columns'], settings['rows'][0]))
