@@ -25,6 +25,16 @@ this gateway runs on as a package: snowsky-disc-boot
   and while a browser loads the page, against the physical budgets (gateway
   contract, "Limits and budgets").
 
+- [ ] The server on FiiO's V2.73 (owner, 2026-12-18: boot, server and player
+  as on V2.57, reflashed). The profiles and every guest scenario pass
+  ([V2.73](firmware/firmware-compatibility.md#v273--2026-12-19)). Left: a
+  `2.73.1` package (its manifest names `2.73`) with the boot layer's 2.73
+  installer; whether the gateway should admit any of V2.73's new records; the
+  one control owner now that stock serves several clients; whole-artist and
+  whole-genre Play all, which FiiO Control could not do on the owner's V2.73
+  player (snowsky-disc-qemu `firmware/docs/reports/2.73.md`); the player
+  itself only with a separately authorized step.
+
 ## Later
 
 - The page as the player's dashboard and package manager (owner, 2026-10-10;

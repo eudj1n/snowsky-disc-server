@@ -14,9 +14,15 @@ CARD = Path('/tmp/sdcard')
 SERIAL = '00000000000000'  # the guest's synthetic serial number (snowsky-disc-boot scripts/guest.py)
 
 
+def parent(pid):
+    return int((Path('/proc')/str(pid)/'stat').read_text().rsplit(')', 1)[1].split()[1])
+
+
 def guest_processes(name):
     """Container PIDs of a guest program, by /proc/<pid>/comm as on the player (the emulator's
-    advice: a static program's cmdline and exe still name qemu)."""
+    advice: a static program's cmdline and exe still name qemu). A child under the same name
+    is the program's own fork before it runs a command (V2.73's player does it every few
+    seconds, `cmd_watchdog feed` among them), not a second instance, and is left out."""
     found = []
     for process in Path('/proc').iterdir():
         if not process.name.isdecimal():
@@ -27,7 +33,14 @@ def guest_processes(name):
             found.append(int(process.name))
         except OSError:
             continue
-    return found
+    forks = set()
+    for pid in found:
+        try:
+            if parent(pid) in found:
+                forks.add(pid)
+        except OSError:
+            forks.add(pid)  # gone already: a fork that has run its command
+    return [pid for pid in found if pid not in forks]
 
 
 def stock_processes():

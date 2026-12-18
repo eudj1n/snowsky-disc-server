@@ -23,6 +23,10 @@ snowsky-disc-boot's `guest.py`) and checks inside the guest's own namespace:
   firmware, the paused track and the catalog through the same gateway
   process.
 
+On V2.73 the prepared track comes back only with `MEMORY_PLAY` on, and then
+playing: the scenario turns it on for its boot, sees local play and pauses
+([V2.73](../firmware/firmware-compatibility.md#v273--2026-12-19)).
+
 Not covered: a Wi-Fi radio, an address change during a connection, mDNS. The
 sections below are the combined images' evidence.
 

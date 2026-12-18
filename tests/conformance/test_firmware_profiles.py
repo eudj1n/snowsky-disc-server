@@ -36,6 +36,15 @@ class FirmwareProfileTests(unittest.TestCase):
         self.write(p)
         return p
 
+    def test_stock_restores_paused_defaults_to_true_and_must_be_boolean(self):
+        future = self.future()
+        self.assertTrue(profiles.load_profile('9.99', self.directory).get('stock_restores_paused', True))
+        future['stock_restores_paused'] = 'no'
+        self.write(future)
+        with self.assertRaises(ValueError):
+            profiles.load_profile('9.99', self.directory)
+        self.assertIs(profiles.load_profile('2.73')['stock_restores_paused'], False)
+
     def test_default_environment_and_explicit_selection(self):
         future = self.future()
         self.assertEqual(profiles.load_profile(directory=self.directory), self.base)

@@ -8,7 +8,7 @@ powered on with NETWORK=isolated (only loopback), the boot layer started the gat
   arrival   after a wlan0 address came (emulator.runtime.network, outside): stock's
             listeners, an explicit new connection, the same gateway process
 """
-from selected_firmware import VERSION, MAIN_OS, IDENTITY
+from selected_firmware import VERSION, MAIN_OS, IDENTITY, PROFILE
 
 import http.client
 import json
@@ -81,9 +81,13 @@ def offline():
     update = json.loads(fetch('/api/update', MANAGER_PORT, MANAGER_AUTHORITY)[1])
     assert update['running']['name'] == 'disc-server', update
     buttons = Buttons(ROOTFS, Device(ROOTFS))
-    wait(lambda: player_state() == 2, 'Prepared track did not restore paused', 60)
-    buttons.gesture('play_pause', 'single')
-    wait(lambda: player_state() == 1, 'Local Play state not observed')
+    if PROFILE.get('stock_restores_paused', True):
+        wait(lambda: player_state() == 2, 'Prepared track did not restore paused', 60)
+        buttons.gesture('play_pause', 'single')
+        wait(lambda: player_state() == 1, 'Local Play state not observed')
+    else:
+        # V2.73 with MEMORY_PLAY on (tests/integration/offline.py) resumes the track playing.
+        wait(lambda: player_state() == 1, 'Remembered track did not resume', 60)
     wait(lambda: size() > 0, 'Local Play produced no PCM offline')
     before = size()
     started = time.monotonic()

@@ -49,6 +49,9 @@ def load_profile(version=None, directory=PROFILES):
             and all(isinstance(x, str) and re.fullmatch('[0-9a-f]{40}', x) for x in p['reference_revisions']), 'Invalid reference revisions')
     require(isinstance(p.get('acceptance'), list) and all(isinstance(x, str) and x in SCENARIOS for x in p['acceptance']), 'Invalid acceptance scenarios')
     require(type(p.get('hardware_qualified')) is bool, 'Missing physical qualification status')
+    # Whether stock brings the last track back paused at power-on whatever its MEMORY_PLAY
+    # (V2.57); V2.73 brings it back only with MEMORY_PLAY on, and then playing. Absent: true.
+    require(type(p.get('stock_restores_paused', True)) is bool, 'Invalid stock_restores_paused')
     return p
 
 
