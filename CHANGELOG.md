@@ -7,6 +7,11 @@ on the [releases page](https://github.com/eudj1n/snowsky-disc-server/releases).
 Entries stay short; why is in the developer documents (`docs/`), how in the
 commits.
 
+## Unreleased
+
+- The server runs on FiiO's V2.73 in the emulator: profiles for it, every
+  guest scenario passed. No V2.73 package yet, and nothing on a player.
+
 ## [2.57.11] — 2026-12-10
 
 - Card only: the server offers Disc Player 1.2.0 by default (ListenBrainz's

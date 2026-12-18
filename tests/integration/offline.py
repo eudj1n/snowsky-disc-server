@@ -12,8 +12,14 @@ from pathlib import Path
 import subprocess
 import sys
 
+from selected_firmware import PROFILE
+
 ROOT = Path(__file__).resolve().parents[2]
 EMULATOR = [sys.executable, str(ROOT/'scripts/emulator.py')]
+SYSCONFIG = '/work/rootfs/usr/data/fiio/db/sysconfig.db'
+# V2.73 brings the last track back at power-on only with MEMORY_PLAY on (and then playing);
+# the scenario turns it on for its offline boot and puts the guest's value back after.
+RESTORES_PAUSED = PROFILE.get('stock_restores_paused', True)
 
 
 def run():
@@ -24,6 +30,14 @@ def run():
         return subprocess.run(['docker', 'exec', container, *args], check=True, timeout=timeout, text=True,
                               stdout=subprocess.PIPE).stdout
 
+    def memory_play(value):
+        # With the guest on: /usr/data is mounted only then. Stock reads it at its next start.
+        return int(inside('python3', '-c', 'import sqlite3,sys; c=sqlite3.connect(sys.argv[1]); '
+                          'old=c.execute("SELECT MEMORY_PLAY FROM SYSCONFIG").fetchone()[0]; '
+                          'c.execute("UPDATE SYSCONFIG SET MEMORY_PLAY=?", (int(sys.argv[2]),)); c.commit(); print(old)',
+                          SYSCONFIG, str(value)))
+
+    original = None if RESTORES_PAUSED else memory_play(1)
     try:
         subprocess.run(EMULATOR + ['power', 'off'], check=True)
         subprocess.run(EMULATOR + ['power', 'on', '--network', 'isolated'], check=True)
@@ -44,6 +58,8 @@ def run():
         (ROOT/'work/offline.json').write_text(json.dumps(report, indent=2)+'\n')
         print(json.dumps(report['confirmedOffline']), flush=True)
     finally:
+        if original is not None:
+            memory_play(original)
         subprocess.run(EMULATOR + ['power', 'off'], check=True)
         subprocess.run(EMULATOR + ['power', 'on'], check=True)
         inside('python3', '-B', '/platform/tests/integration/prepare_guest.py', timeout=180)

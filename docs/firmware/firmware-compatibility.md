@@ -110,6 +110,35 @@ capture-specific, not a guarantee that rootfs version identifies every installed
 SPL. Re-establish image/mapping compatibility for a new unit or release before
 reusing this assessment in installation review.
 
+## V2.73 — 2026-12-19
+
+FiiO's V2.73 is the emulator's active firmware since 2026-12-18 (snowsky-disc-qemu
+`firmware/docs/reports/2.73.md`); the boot layer reviewed it the same day
+(snowsky-disc-boot `docs/dev/firmware/v2.73-review.md`, guest acceptance passed).
+`firmware/v2.73.json` and its `commands`, `queries`, `store`, `hosted`, `os` and
+`usb` profiles carry V2.73's identity and pins; the catalogs are V2.57's unchanged,
+none of V2.73's six new TCP records (`0120`, `0209`, `0640`, `0645`, `0722`, `0724`)
+is admitted. The `os` profile (battery, ALSA, process name) is V2.57's; the
+scenarios below exercised it and the reviewed SQLite queries on V2.73's databases.
+
+On a disposable guest of that boot layer's V2.73 image (emulator `0f4f5dc`) every
+scenario passed: media prepared, native smoke, coexistence, handover; `--gateway`
+with history, store, trash, audio, about, CUE and lists; `manager_guest.py`;
+`test-mips.py` (38); `--lifecycle`, `--transitions`, `--offline` and `--soak`.
+Two checks were adapted, not the gateway:
+
+- V2.73's `mq_player` forks under its own name every few seconds before it runs a
+  command (`cmd_watchdog feed` among them). A child of the player under the same
+  name is that fork, not a second player (`guest_checks.guest_processes`).
+- V2.57 brings the last track back paused at power-on whatever its `MEMORY_PLAY`
+  setting (0 on the guests). V2.73 brings it back only with `MEMORY_PLAY` on, and
+  then playing; with it off nothing is loaded and a local Play does nothing. The
+  profile says so with `stock_restores_paused: false` (absent means true), and the
+  offline scenario turns `MEMORY_PLAY` on for its boot and puts it back after.
+
+Not hardware-qualified; no V2.73 package is released yet. V2.73 serves several
+FiiO Link clients at once (V2.57 one): the gateway still holds one control owner.
+
 ## Adding a release
 
 Native deployment also uses `kernels/v<version>.json`: an independently reviewed

@@ -1,0 +1,33 @@
+{
+ "schema_version": 1,
+ "version": "2.73",
+ "rootfs_sha256": "a6d97396d265c9df9ae7fcedc23df34fd1b1f7da30f2e0100f887380007f0073",
+ "battery": {
+  "path": "/sys/class/power_supply/cw221X-bat",
+  "type": "Mains",
+  "attributes": [
+   "capacity",
+   "current_now",
+   "cycle_count",
+   "health",
+   "present",
+   "technology",
+   "temp",
+   "type",
+   "voltage_now"
+  ],
+  "absent": [
+   "online",
+   "status"
+  ]
+ },
+ "asound": {
+  "card": "/proc/asound/card0"
+ },
+ "player": {
+  "process": "mq_player"
+ },
+ "mdns": {
+  "name": "ingenic"
+ }
+}
