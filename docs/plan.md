@@ -27,9 +27,11 @@ this gateway runs on as a package: snowsky-disc-boot
 
 - [ ] The server on FiiO's V2.73 (owner, 2026-12-18: boot, server and player
   as on V2.57, reflashed). The profiles and every guest scenario pass
-  ([V2.73](firmware/firmware-compatibility.md#v273--2026-12-19)). Left: a
-  `2.73.1` package (its manifest names `2.73`) with the boot layer's 2.73
-  installer; whether the gateway should admit any of V2.73's new records; the
+  ([V2.73](firmware/firmware-compatibility.md#v273--2026-12-19)); 2.73.1 is
+  published as a pre-release (owner, 2026-12-19: before a player ran it). Left:
+  the boot layer's 2.73 installer offering it, then the owner's player and the
+  pre-release mark off; the skip rule's confirmation, once over 4 s on V2.73's
+  guest (the skip itself happened); whether the gateway should admit any of V2.73's new records; the
   one control owner now that stock serves several clients; whole-artist and
   whole-genre Play all, which FiiO Control could not do on the owner's V2.73
   player (snowsky-disc-qemu `firmware/docs/reports/2.73.md`); the player

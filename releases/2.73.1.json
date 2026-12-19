@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "version": "2.73.1",
+  "firmware": "2.73",
+  "tag": "v2.73.1",
+  "buildId": "bcd446d76fc3",
+  "files": {
+    "disc-server-2.73.1.zip": {
+      "bytes": 840871,
+      "sha256": "7ae870f9c1ad553ea5d94d11b0381af8f9f4ce9847f8cc2e757432288153029b"
+    }
+  },
+  "accepted": "the build of 83ef20e (the release variant of 2.57.11's gateway with the V2.73 profiles; catalogs as 2.57's). On the server's guest (snowsky-disc-boot V2.73 review image of build 8c35838e611d, emulator 0f4f5dc, 2026-12-19): this package installed by Play and confirmed as the controller; integration.py --gateway --history --store --trash --audio --about --lists passed. --cue passed on a fresh guest; in the first run the skip rule skipped the disliked CUE track as it should but did not see its confirmation within 4 s (logged, not retried). Every other scenario (smoke, coexistence, handover, manager_guest, test-mips, lifecycle, transitions, offline, soak) passed on 2026-12-18/19 with a debug build of the same sources. Not run on a player: a pre-release",
+  "urls": {
+    "disc-server-2.73.1.zip": "https://github.com/eudj1n/snowsky-disc-server/releases/download/v2.73.1/disc-server-2.73.1.zip"
+  }
+}
