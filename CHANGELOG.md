@@ -9,8 +9,9 @@ commits.
 
 ## [2.73.1] — 2026-12-19
 
-The first server for FiiO's firmware 2.73, published as a pre-release: it ran
-on the emulator only, not yet on a player.
+The first server for FiiO's firmware 2.73. Published as a pre-release on the
+emulator's acceptance; a full release since the owner's player ran it
+(2026-12-19: installed by the boot layer 2.73.1, confirmed).
 
 - The same server as 2.57.11, for FiiO's 2.73: its catalogs admit the same
   commands, queries and store; none of 2.73's new commands yet.
