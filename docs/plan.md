@@ -28,7 +28,8 @@ this gateway runs on as a package: snowsky-disc-boot
 - [ ] The server on FiiO's V2.73 (owner, 2026-12-18: boot, server and player
   as on V2.57, reflashed). The profiles and every guest scenario pass
   ([V2.73](firmware/firmware-compatibility.md#v273--2026-12-19)); 2.73.1 is
-  released: on the owner's player since 2026-12-19 (boot layer 2.73.1, confirmed).
+  released: on the owner's player since 2026-12-19 (boot layer 2.73.1, confirmed), and
+  Disc Player 1.2.0 works there (owner, 2026-12-19).
   Left: the skip rule's confirmation, once over 4 s on V2.73's
   guest (the skip itself happened); whether the gateway should admit any of V2.73's new records; the
   one control owner now that stock serves several clients; whole-artist and
