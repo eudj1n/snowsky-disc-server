@@ -7,10 +7,16 @@ on the [releases page](https://github.com/eudj1n/snowsky-disc-server/releases).
 Entries stay short; why is in the developer documents (`docs/`), how in the
 commits.
 
-## Unreleased
+## [2.73.1] — 2026-12-19
 
-- The server runs on FiiO's V2.73 in the emulator: profiles for it, every
-  guest scenario passed. No V2.73 package yet, and nothing on a player.
+The first server for FiiO's firmware 2.73, published as a pre-release: it ran
+on the emulator only, not yet on a player.
+
+- The same server as 2.57.11, for FiiO's 2.73: its catalogs admit the same
+  commands, queries and store; none of 2.73's new commands yet.
+- After a power-on FiiO's 2.73 brings the last track back only with the
+  player's memory-play setting on, and then plays it; with the setting off
+  nothing is loaded (2.57 brought it back paused).
 
 ## [2.57.11] — 2026-12-10
 
